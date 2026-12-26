@@ -113,11 +113,12 @@ async function scout(opts = {}) {
   }
   const opportunities = [...seen.values()].sort((a, b) => b.score - a.score);
   const prev = loadHistory().slice(-1)[0];
-  const prevNames = new Set(prev ? prev.top : []);
+  const prevNames = new Set(prev ? (prev.names || prev.top) : []);
   const entry = {
     checked_at: new Date(now).toISOString(),
     total: opportunities.length,
     top: opportunities.slice(0, 10).map(r => r.name),
+    names: opportunities.map(r => r.name),
     new_since_last: opportunities.filter(r => !prevNames.has(r.name)).length,
   };
   const history = opts.record === false ? loadHistory() : saveHistory(entry);
