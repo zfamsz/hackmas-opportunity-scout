@@ -24,9 +24,16 @@ web3 events.
 - Scans GitHub across four categories (hackathon, bounty, agents, web3),
   deduplicates, and scores every repo 0–100 from stars, freshness, forks,
   opportunity keywords, prize signals, and fit with the owner's stack
-  (JS/TS, Python, Solidity).
-- Web UI with Indonesian/English toggle, light/dark theme, category
-  filter, minimum-score slider, and search — no external resources.
+  (JS/TS, Python, Solidity). Repos unseen in the previous run are flagged
+  `is_new`.
+- Festive Hack-mas web UI (v3): falling snow, twinkling string lights, a
+  live countdown to the submission deadline, animated score rings with a
+  per-factor breakdown ("Why this score?"), verdict labels from
+  "☕ Hot cocoa" to "❄️ Snowed under", top-3 medals, NEW badges, confetti
+  on rescan, a scan-history chart, and an optional 🧶 Ugliest Sweater mode.
+  Indonesian/English toggle, light/dark theme, category filter,
+  minimum-score slider, new-only filter, sorting, and search — all
+  preferences persisted, zero external resources, reduced-motion respected.
 - JSON API: `/api/scout` (`?fresh=1` bypasses the 10-minute cache),
   `/api/history`, `/api/connectors`, `/health`.
 
