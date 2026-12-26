@@ -351,7 +351,7 @@ return '<article class="card opp">'+(i<3?'<span class=rank>'+medals[i]+'</span>'
 '<div class=meta>★ '+r.stars.toLocaleString()+' · ⑂ '+r.forks+(r.language?' · '+esc(r.language):'')+' · 🕐 '+ago(r.updated)+' · <span class="verdict '+v[1]+'">'+v[0]+'</span></div>'+
 '<div class=muted>'+esc(r.desc)+'</div><div style="margin-top:7px">'+
 r.categories.map(c=>'<span class="badge cat-'+esc(c)+'">'+esc(c)+'</span>').join('')+(r.topics||[]).map(c=>'<span class=badge>'+esc(c)+'</span>').join('')+'</div>'+
-'<div class=acts><a href="'+esc(r.url)+'" target="_blank" rel="noopener">'+t.visit+'</a><button onclick="copyLink(this,\''+esc(r.url)+'\')">'+t.copy+'</button><button aria-expanded="false" onclick="toggleWhy(this)">'+t.why+'</button></div>'+
+'<div class=acts><a href="'+esc(r.url)+'" target="_blank" rel="noopener">'+t.visit+'</a><button onclick="copyLink(this,\\''+esc(r.url)+'\\')">'+t.copy+'</button><button aria-expanded="false" onclick="toggleWhy(this)">'+t.why+'</button></div>'+
 '<div class=breakdown>'+Object.keys(MAXP).map(k=>{const val=(r.score_parts||{})[k]||0;return '<div class=brow><span>'+t.parts[k]+'</span><span class=bar><i data-w="'+Math.round(val/MAXP[k]*100)+'"></i></span><b>'+val+'/'+MAXP[k]+'</b></div>';}).join('')+'</div>'+
 '</div></div></article>';}).join('')
 :'<div class=card>'+t.none+'</div>')+
