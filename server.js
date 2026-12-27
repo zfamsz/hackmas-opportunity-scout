@@ -318,7 +318,7 @@ document.documentElement.classList.toggle('sweater',sweater);
 $('desc').textContent=t.desc;$('runBtn').textContent=t.run;$('langBtn').textContent=t.btn;
 $('themeBtn').textContent=theme==='dark'?t.themeDark:t.themeLight;
 $('sweaterLbl').textContent=t.sweater;$('sweaterBtn').setAttribute('aria-pressed',sweater);
-$('minLbl').textContent=t.min;$('newLbl').textContent=t.newOnly;$('q').placeholder=t.search;$('foot').textContent=t.foot;
+$('minLbl').textContent=t.min;$('newLbl').textContent=t.newOnly;$('q').placeholder=t.search;$('foot').innerHTML=esc(t.foot)+' · <a href="https://github.com/zfamsz/hackmas-opportunity-scout" style="color:inherit">Source on GitHub</a>';
 const curCat=$('cat').value,curSort=$('sort').value||'score';
 const cats=['',...new Set((data?.opportunities||[]).flatMap(r=>r.categories))];
 $('cat').innerHTML=cats.map(c=>'<option value="'+esc(c)+'">'+esc(c||t.all)+'</option>').join('');$('cat').value=curCat;
@@ -334,7 +334,7 @@ function countUp(el,to){if(reduced){el.textContent=to;return;}const t0=performan
 const io=('IntersectionObserver'in window&&!reduced)?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.08}):null;
 function render(){const d=data,t=T[lang];$('minVal').textContent=$('minScore').value;
 $('conn').innerHTML='<div class=card><b>🔌 '+t.connected+':</b> '+d.connectors.connected.map(c=>'<span class="badge on">✓ '+esc(c.provider)+' · '+esc(c.name)+'</span>').join('')+
-'<br><span class=muted>'+t.available+':</span> '+d.connectors.partners_available.map(p=>'<a class=badge href="'+esc(p.setup_url)+'">＋ '+esc(p.provider)+'</a>').join('')+'</div>';
+'<br><span class=muted>'+t.available+': '+d.connectors.partners_available.map(p=>esc(p.provider)).join(', ')+'</span></div>';
 let list=d.opportunities.filter(r=>(!$('cat').value||r.categories.includes($('cat').value))&&r.score>=+$('minScore').value&&(!$('onlyNew').checked||r.is_new)&&(!$('q').value||(r.name+' '+r.desc+' '+(r.topics||[]).join(' ')).toLowerCase().includes($('q').value.toLowerCase())));
 const by={score:(a,b)=>b.score-a.score,stars:(a,b)=>b.stars-a.stars,fresh:(a,b)=>Date.parse(b.updated)-Date.parse(a.updated),name:(a,b)=>a.name.localeCompare(b.name)};
 list=[...list].sort(by[$('sort').value]||by.score);
